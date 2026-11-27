@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Manrope', sans-serif;
+  color: #18344d;
+  background: #eaf1f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.pagina {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 72px 24px 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 5% 10%, rgba(226, 184, 111, 0.28), transparent 27%),
+    linear-gradient(135deg, #f6f8f4 0%, #e8f0f2 100%);
+}
+
+.faixa-decorativa {
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 62%;
+  height: 14px;
+  background: #e3b86d;
+  transform: rotate(-2deg);
+}
+
+.cartao {
+  position: relative;
+  width: min(100%, 700px);
+  min-height: 620px;
+  padding: 48px 54px 30px;
+  border: 1px solid rgba(25, 64, 88, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 24px 70px rgba(40, 67, 81, 0.14);
+  backdrop-filter: blur(5px);
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+.marca {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #1c5275;
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow: 5px 5px 0 #e3b86d;
+}
+
+.sobretitulo,
+.rotulo-lista {
+  margin: 0 0 5px;
+  color: #b1762a;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 3px;
+  color: #123b5d;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.subtitulo {
+  margin-bottom: 0;
+  color: #6d818d;
+  font-size: 14px;
+}
+
+.formulario {
+  margin-bottom: 24px;
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 9px;
+  color: #3d5868;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.linha-formulario {
+  display: flex;
+  gap: 9px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 16px;
+  border: 1px solid #cbd9de;
+  border-radius: 8px;
+  outline: none;
+  color: #18344d;
+  background: #f7faf9;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input::placeholder {
+  color: #9aabb2;
+}
+
+input:focus {
+  border-color: #34749a;
+  box-shadow: 0 0 0 3px rgba(52, 116, 154, 0.14);
+}
+
+.linha-formulario button {
+  min-width: 112px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: #1c5275;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.linha-formulario button:hover:not(:disabled) {
+  background: #123b5d;
+  transform: translateY(-1px);
+}
+
+.mensagem {
+  margin: 14px 0 21px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.mensagem.erro {
+  border: 1px solid #e5bcbc;
+  color: #8d3434;
+  background: #fff4f2;
+}
+
+.cabecalho-lista {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding-top: 25px;
+  border-top: 1px solid #e2e9ea;
+}
+
+.cabecalho-lista h2 {
+  margin-bottom: 0;
+  color: #18344d;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+
+.indicador {
+  padding: 6px 9px;
+  border: 1px solid #c9dbdc;
+  border-radius: 999px;
+  color: #5e7a80;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+.lista-tarefas {
+  display: grid;
+  gap: 9px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-tarefa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 10px 10px 15px;
+  border: 1px solid #e0e9e9;
+  border-radius: 9px;
+  background: #fcfdfc;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.item-tarefa:hover {
+  border-color: #b9ced2;
+  box-shadow: 0 5px 15px rgba(37, 75, 89, 0.07);
+  transform: translateX(2px);
+}
+
+.marcador-tarefa {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e3b86d;
+}
+
+.texto-tarefa {
+  flex: 1;
+  overflow-wrap: anywhere;
+  color: #314f62;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.botao-excluir {
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  color: #a25a56;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.botao-excluir:hover:not(:disabled) {
+  color: #823b37;
+  background: #fff0ed;
+}
+
+.estado-vazio {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 12px;
+  color: #748890;
+  text-align: center;
+}
+
+.estado-vazio p {
+  margin: 10px 0 5px;
+  color: #486373;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.estado-vazio small {
+  font-size: 12px;
+}
+
+.icone-vazio {
+  color: #d1a45e;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.spinner {
+  width: 25px;
+  height: 25px;
+  border: 3px solid #dce7e8;
+  border-top-color: #1c5275;
+  border-radius: 50%;
+  animation: girar 800ms linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 36px;
+  color: #8b9da2;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+.ponto {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d4a65f;
+}
+
+@media (max-width: 560px) {
+  .pagina {
+    padding: 40px 14px 28px;
+  }
+
+  .cartao {
+    min-height: calc(100vh - 68px);
+    padding: 34px 22px 24px;
+    border-radius: 14px;
+  }
+
+  .cabecalho {
+    margin-bottom: 33px;
+  }
+
+  .linha-formulario {
+    flex-direction: column;
+  }
+
+  .linha-formulario button {
+    min-height: 45px;
+  }
+
+  .rodape {
+    flex-wrap: wrap;
+    line-height: 1.5;
+  }
+}
